@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/ivPatientAvatar"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:contentDescription="Patient avatar" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tvGreeting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Good morning"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12.5sp" />
+                <TextView
+                    android:id="@+id/tvPatientName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Aarav Verma"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+            </LinearLayout>
+            <ImageButton
+                android:id="@+id/btnEmergency"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_circle_soft"
+                android:backgroundTint="@color/error_bg"
+                android:contentDescription="Emergency"
+                android:src="@drawable/ic_call"
+                app:tint="@color/error" />
+            <ImageButton
+                android:id="@+id/btnNotifications"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_circle_soft"
+                android:contentDescription="Notifications"
+                android:src="@drawable/ic_notifications"
+                app:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <!-- Search Bar -->
+        <TextView
+            android:id="@+id/tvSearchShortcut"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_search_input"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="10dp"
+            android:drawableTint="@color/text_muted"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="14dp"
+            android:text="Search doctors, departments, specialists…"
+            android:textColor="@color/text_muted"
+            android:textSize="13.5sp" />
+
+        <!-- Upcoming Appointment Hero Card -->
+        <LinearLayout
+            android:id="@+id/cardUpcoming"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_hero_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="UPCOMING APPOINTMENT"
+                    android:textColor="#BFDBFE"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.06" />
+                <TextView
+                    android:id="@+id/tvUpcomingStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_pill"
+                    android:backgroundTint="#33FFFFFF"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:text="Confirmed"
+                    android:textColor="@color/white"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/tvUpcomingDoctor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Dr. Ananya Sharma"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+            <TextView
+                android:id="@+id/tvUpcomingMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Cardiology  •  Today, 10:30 AM"
+                android:textColor="#DBEAFE"
+                android:textSize="13sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUpcomingQr"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:minHeight="38dp"
+                    android:text="Show QR Pass"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/white"
+                    app:cornerRadius="10dp"
+                    app:icon="@drawable/ic_qr_code"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/primary" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnUpcomingBook"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="8dp"
+                    android:minHeight="38dp"
+                    android:text="Book New"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    app:cornerRadius="10dp"
+                    app:strokeColor="#80FFFFFF" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Quick Shortcuts -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+            <LinearLayout
+                android:id="@+id/shortcutBook"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+                <FrameLayout
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_circle_soft"
+                    android:backgroundTint="@color/primary_light">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_calendar" app:tint="@color/primary" android:contentDescription="Book" />
+                </FrameLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Book" android:textColor="@color/text_primary" android:textSize="11.5sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/shortcutRecords"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+                <FrameLayout
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_circle_soft"
+                    android:backgroundTint="@color/secondary_light">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_records" app:tint="@color/secondary_dark" android:contentDescription="Records" />
+                </FrameLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Records" android:textColor="@color/text_primary" android:textSize="11.5sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/shortcutBilling"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+                <FrameLayout
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_circle_soft"
+                    android:backgroundTint="@color/purple_bg">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_billing" app:tint="@color/purple" android:contentDescription="Billing" />
+                </FrameLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Bills" android:textColor="@color/text_primary" android:textSize="11.5sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/shortcutFeedback"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="6dp">
+                <FrameLayout
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/bg_circle_soft"
+                    android:backgroundTint="@color/warning_bg">
+                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@drawable/ic_star" app:tint="@color/warning" android:contentDescription="Feedback" />
+                </FrameLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Feedback" android:textColor="@color/text_primary" android:textSize="11.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Departments -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView style="@style/SectionTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Hospital Departments" />
+            <TextView android:id="@+id/tvSeeAllDepts" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="See all" android:textColor="@color/primary" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDepartments"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:orientation="horizontal" />
+
+        <!-- Health Info Banner -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_teal_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="24×7 Emergency &amp; Ambulance Support"
+                android:textColor="@color/white"
+                android:textSize="15.5sp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Annual preventive health packages available. Call 108 for instant emergency dispatch."
+                android:textColor="#CCFBF1"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <!-- Available Doctors -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView style="@style/SectionTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Top Available Doctors" />
+            <TextView android:id="@+id/tvSeeAllDoctors" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="See all" android:textColor="@color/primary" android:textSize="13sp" android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTopDoctors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

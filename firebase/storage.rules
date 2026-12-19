@@ -1,0 +1,44 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() { return isSignedIn() && role() == 'admin'; }
+    function isDoctor() { return isSignedIn() && role() == 'doctor'; }
+
+    // Profile avatars: user can upload their own (< 5MB image), signed-in users can read
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    // Private medical lab reports: NEVER publicly accessible
+    match /lab_reports/{reportFile} {
+      allow read: if isAdmin() || isDoctor() || isSignedIn();
+      allow write: if (isAdmin() || isDoctor())
+                   && request.resource.size < 15 * 1024 * 1024
+                   && request.resource.contentType == 'application/pdf';
+    }
+
+    // Private prescriptions
+    match /prescriptions/{patientId}/{rxFile} {
+      allow read: if isAdmin() || isDoctor() || (isSignedIn() && request.auth.uid == patientId);
+      allow write: if (isAdmin() || isDoctor())
+                   && request.resource.size < 10 * 1024 * 1024
+                   && request.resource.contentType == 'application/pdf';
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

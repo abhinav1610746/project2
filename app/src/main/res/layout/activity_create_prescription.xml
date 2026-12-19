@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageButton android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_soft" android:contentDescription="Back" android:src="@drawable/ic_arrow_back" app:tint="@color/text_primary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:fontFamily="sans-serif-medium" android:text="Create Digital Prescription" android:textColor="@color/text_primary" android:textSize="18sp" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvPatientInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@color/primary_container" android:padding="12dp" android:textColor="@color/primary" android:textSize="13.5sp" />
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/MediCareTextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Diagnosis">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etDiagnosis" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView style="@style/SectionTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Medicines" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAddMed" style="@style/MediCareButtonOutlined" android:layout_width="wrap_content" android:layout_height="38dp" android:minHeight="38dp" android:text="+ Add Medicine" android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/medsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/MediCareTextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Additional Instructions">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etInstructions" android:layout_width="match_parent" android:layout_height="84dp" android:gravity="top" android:inputType="textMultiLine" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout style="@style/MediCareTextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Follow-up Date (YYYY-MM-DD)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etFollowUp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnIssueRx" style="@style/MediCareButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="16dp" android:text="Issue &amp; Download PDF Prescription" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_doc_dashboard" android:icon="@drawable/ic_dashboard" android:title="Dashboard" />
+    <item android:id="@+id/nav_doc_appointments" android:icon="@drawable/ic_calendar" android:title="Appointments" />
+    <item android:id="@+id/nav_doc_patients" android:icon="@drawable/ic_group" android:title="Patients" />
+    <item android:id="@+id/nav_doc_schedule" android:icon="@drawable/ic_schedule" android:title="Schedule" />
+    <item android:id="@+id/nav_doc_profile" android:icon="@drawable/ic_person" android:title="Profile" />
+</menu>

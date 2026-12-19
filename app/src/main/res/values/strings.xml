@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediCare</string>
+    <string name="app_tagline">Smart Hospital Management System</string>
+    <string name="demo_mode_banner">Demo Mode (Offline Fictional Data) — Add google-services.json for live Firebase</string>
+    <string name="simulated_payment_note">Simulated Online Payment (Demonstration Only — No Real Money Charged)</string>
+    <string name="emergency_number">108</string>
+    <string name="hospital_name">MediCare Multispeciality Hospital</string>
+    <string name="hospital_address">42 Healthcare Avenue, Sector 18, New Delhi - 110001</string>
+    <string name="hospital_phone">+91-11-4000-1080</string>
+    <string name="hospital_email">care@medicare-hospital.example</string>
+    <string name="no_records">No records found</string>
+    <string name="loading">Loading…</string>
+    <string name="retry">Retry</string>
+</resources>

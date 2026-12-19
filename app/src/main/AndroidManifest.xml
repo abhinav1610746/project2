@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application
+        android:name=".MediCareApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MediCare"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MediCare.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".activities.OnboardingActivity" android:exported="false" />
+        <activity android:name=".authentication.LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".authentication.RegisterActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".authentication.ForgotPasswordActivity" android:exported="false" />
+        <activity android:name=".authentication.EmailVerificationActivity" android:exported="false" />
+
+        <!-- Shared Activities -->
+        <activity android:name=".activities.NotificationsActivity" android:exported="false" />
+        <activity android:name=".activities.QrAppointmentActivity" android:exported="false" />
+        <activity android:name=".activities.FeedbackActivity" android:exported="false" />
+
+        <!-- Patient Panel -->
+        <activity android:name=".patient.PatientMainActivity" android:exported="false" />
+        <activity android:name=".patient.DoctorDetailActivity" android:exported="false" />
+        <activity android:name=".patient.BookAppointmentActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".patient.BillingActivity" android:exported="false" />
+        <activity android:name=".patient.EditProfileActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".patient.SettingsActivity" android:exported="false" />
+
+        <!-- Doctor Panel -->
+        <activity android:name=".doctor.DoctorMainActivity" android:exported="false" />
+        <activity android:name=".doctor.DoctorPatientDetailActivity" android:exported="false" />
+        <activity android:name=".doctor.CreatePrescriptionActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Admin Panel -->
+        <activity android:name=".admin.AdminMainActivity" android:exported="false" />
+        <activity android:name=".admin.AdminUsersActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".admin.AdminDepartmentsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminBedsWardsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminPharmacyActivity" android:exported="false" />
+        <activity android:name=".admin.AdminLabActivity" android:exported="false" />
+        <activity android:name=".admin.AdminBillingActivity" android:exported="false" />
+        <activity android:name=".admin.AdminInventoryActivity" android:exported="false" />
+        <activity android:name=".admin.AdminAmbulanceActivity" android:exported="false" />
+        <activity android:name=".admin.AdminAuditLogsActivity" android:exported="false" />
+
+        <!-- Appointment Reminder Receiver -->
+        <receiver
+            android:name=".services.AppointmentReminderReceiver"
+            android:exported="false" />
+
+        <!-- FileProvider for secure PDF sharing -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="200dp"
+    android:viewportWidth="240" android:viewportHeight="200">
+    <path android:fillColor="#CCFBF1" android:pathData="M40,104 C42,48 92,24 142,32 C192,40 212,86 196,134 C180,174 114,186 74,166 C48,154 38,132 40,104 Z"/>
+    <!-- Calendar card -->
+    <path android:fillColor="#FFFFFF" android:pathData="M62,48 L178,48 L178,158 L62,158 Z"/>
+    <path android:fillColor="#14B8A6" android:pathData="M62,48 L178,48 L178,74 L62,74 Z"/>
+    <path android:fillColor="#0F766E" android:pathData="M86,38 L94,38 L94,56 L86,56 Z"/>
+    <path android:fillColor="#0F766E" android:pathData="M146,38 L154,38 L154,56 L146,56 Z"/>
+    <!-- Slot tiles -->
+    <path android:fillColor="#E2E8F0" android:pathData="M78,88 L102,88 L102,106 L78,106 Z"/>
+    <path android:fillColor="#2563EB" android:pathData="M108,88 L132,88 L132,106 L108,106 Z"/>
+    <path android:fillColor="#E2E8F0" android:pathData="M138,88 L162,88 L162,106 L138,106 Z"/>
+    <path android:fillColor="#E2E8F0" android:pathData="M78,116 L102,116 L102,134 L78,134 Z"/>
+    <path android:fillColor="#E2E8F0" android:pathData="M108,116 L132,116 L132,134 L108,134 Z"/>
+    <path android:fillColor="#16A34A" android:pathData="M138,116 L162,116 L162,134 L138,134 Z"/>
+    <!-- Check mark badge -->
+    <path android:fillColor="#16A34A" android:pathData="M168,142 m-20,0 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M159,142 L165,148 L178,135"/>
+</vector>

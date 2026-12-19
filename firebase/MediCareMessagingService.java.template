@@ -1,0 +1,42 @@
+package com.medicare.hospital.services;
+
+import androidx.annotation.NonNull;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.messaging.FirebaseMessagingService;
+import com.google.firebase.messaging.RemoteMessage;
+import com.medicare.hospital.utils.Constants;
+
+/**
+ * Drop-in FCM push notification service template.
+ * Follow firebase/FCM_SETUP.md to enable once firebase-messaging dependency is synced online.
+ */
+public class MediCareMessagingService extends FirebaseMessagingService {
+
+    @Override
+    public void onNewToken(@NonNull String token) {
+        super.onNewToken(token);
+        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+            String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+            FirebaseFirestore.getInstance()
+                    .collection(Constants.COL_USERS)
+                    .document(uid)
+                    .update("fcmToken", token);
+        }
+    }
+
+    @Override
+    public void onMessageReceived(@NonNull RemoteMessage message) {
+        super.onMessageReceived(message);
+        String title = message.getNotification() != null ? message.getNotification().getTitle() : "MediCare Update";
+        String body = message.getNotification() != null ? message.getNotification().getBody() : "You have a new hospital notification.";
+        NotificationHelper.showNotification(
+                this,
+                NotificationHelper.CHANNEL_APPOINTMENTS,
+                title,
+                body,
+                (int) (System.currentTimeMillis() % 100000)
+        );
+    }
+}

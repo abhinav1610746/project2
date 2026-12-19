@@ -1,0 +1,184 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Role Helpers (reads user role document) ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    function isDoctor() {
+      return isSignedIn() && userRole() == 'doctor';
+    }
+
+    function isPatient() {
+      return isSignedIn() && userRole() == 'patient';
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // ---- Users (self-signup restricted to 'patient' role only) ----
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.role == 'patient'
+                    || isAdmin();
+      allow update: if isAdmin()
+                    || (isOwner(userId) && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // ---- Patients (patient sees own, doctor sees authorized, admin full) ----
+    match /patients/{patientId} {
+      allow read: if isAdmin() || isDoctor() || isOwner(resource.data.uid);
+      allow create: if isAdmin() || isOwner(request.resource.data.uid);
+      allow update: if isAdmin() || isOwner(resource.data.uid);
+      allow delete: if isAdmin();
+    }
+
+    // ---- Doctors (public catalog read for signed-in users, admin write) ----
+    match /doctors/{doctorId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isDoctor() && resource.data.uid == request.auth.uid);
+    }
+
+    // ---- Departments (readable by signed-in users, admin write) ----
+    match /departments/{deptId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---- Staff (admin only) ----
+    match /staff/{staffId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ---- Appointments (patient creates own, doctor manages assigned, admin full) ----
+    match /appointments/{appointmentId} {
+      allow read: if isAdmin()
+                  || (isPatient() && resource.data.patientId == request.auth.uid)
+                  || (isDoctor() && resource.data.doctorId == request.auth.uid);
+      allow create: if isAdmin()
+                    || (isPatient() && request.resource.data.patientId == request.auth.uid);
+      allow update: if isAdmin()
+                    || (isDoctor() && resource.data.doctorId == request.auth.uid)
+                    || (isPatient() && resource.data.patientId == request.auth.uid
+                        && request.resource.data.status in ['cancelled', 'pending']);
+      allow delete: if isAdmin();
+    }
+
+    // ---- Prescriptions (strict privacy: owning patient, issuing doctor, admin) ----
+    match /prescriptions/{rxId} {
+      allow read: if isAdmin()
+                  || (isPatient() && resource.data.patientId == request.auth.uid)
+                  || (isDoctor() && resource.data.doctorId == request.auth.uid);
+      allow create, update: if isDoctor() || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ---- Medical Records (never public) ----
+    match /medical_records/{recordId} {
+      allow read: if isAdmin()
+                  || (isPatient() && resource.data.patientId == request.auth.uid)
+                  || isDoctor();
+      allow create, update: if isDoctor() || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ---- Wards, Beds, Admissions ----
+    match /wards/{wardId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /beds/{bedId} {
+      allow read: if isAdmin() || isDoctor();
+      allow write: if isAdmin();
+    }
+    match /admissions/{admissionId} {
+      allow read: if isAdmin() || isDoctor()
+                  || (isPatient() && resource.data.patientId == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // ---- Pharmacy / Medicines ----
+    match /medicines/{medicineId} {
+      allow read: if isAdmin() || isDoctor();
+      allow write: if isAdmin();
+    }
+
+    // ---- Laboratory ----
+    match /laboratory_tests/{testId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /laboratory_reports/{reportId} {
+      allow read: if isAdmin() || isDoctor()
+                  || (isPatient() && resource.data.patientId == request.auth.uid);
+      allow write: if isAdmin();
+    }
+
+    // ---- Billing & Payments ----
+    match /bills/{billId} {
+      allow read: if isAdmin()
+                  || (isPatient() && resource.data.patientId == request.auth.uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+                    || (isPatient() && resource.data.patientId == request.auth.uid);
+    }
+    match /payments/{paymentId} {
+      allow read: if isAdmin()
+                  || (isPatient() && resource.data.patientId == request.auth.uid);
+      allow create: if isAdmin()
+                    || (isPatient() && request.resource.data.patientId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // ---- Inventory & Ambulances ----
+    match /inventory/{itemId} {
+      allow read, write: if isAdmin();
+    }
+    match /ambulances/{ambId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---- Notifications ----
+    match /notifications/{notifId} {
+      allow read, update: if isAdmin()
+                          || resource.data.targetUserId == request.auth.uid
+                          || resource.data.targetUserId == userRole()
+                          || resource.data.targetUserId == 'all';
+      allow create: if isSignedIn();
+      allow delete: if isAdmin();
+    }
+
+    // ---- Feedback ----
+    match /feedback/{fbId} {
+      allow read: if isSignedIn();
+      allow create: if isPatient();
+      allow delete: if isAdmin();
+    }
+
+    // ---- Audit Logs (append-only for users, read/manage admin only) ----
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if false; // Immutable audit trail
+    }
+
+    // ---- Default Deny ----
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

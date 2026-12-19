@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="200dp"
+    android:viewportWidth="240" android:viewportHeight="200">
+    <path android:fillColor="#E0E7FF" android:pathData="M38,98 C44,44 98,18 148,30 C194,42 214,88 198,134 C182,176 118,186 76,166 C48,152 34,128 38,98 Z"/>
+    <!-- Digital Prescription Sheet -->
+    <path android:fillColor="#FFFFFF" android:pathData="M68,36 L172,36 L172,164 L68,164 Z"/>
+    <path android:fillColor="#2563EB" android:pathData="M68,36 L172,36 L172,56 L68,56 Z"/>
+    <path android:fillColor="#93C5FD" android:pathData="M82,70 L140,70 L140,78 L82,78 Z"/>
+    <path android:fillColor="#E2E8F0" android:pathData="M82,88 L158,88 L158,94 L82,94 Z"/>
+    <path android:fillColor="#E2E8F0" android:pathData="M82,102 L148,102 L148,108 L82,108 Z"/>
+    <!-- Bar chart inside -->
+    <path android:fillColor="#2563EB" android:pathData="M84,148 L96,148 L96,126 L84,126 Z"/>
+    <path android:fillColor="#14B8A6" android:pathData="M104,148 L116,148 L116,118 L104,118 Z"/>
+    <path android:fillColor="#4F46E5" android:pathData="M124,148 L136,148 L136,132 L124,132 Z"/>
+    <path android:fillColor="#16A34A" android:pathData="M144,148 L156,148 L156,112 L144,112 Z"/>
+    <!-- Shield icon -->
+    <path android:fillColor="#16A34A" android:pathData="M174,130 C186,130 194,134 194,140 L194,154 C194,166 184,173 174,177 C164,173 154,166 154,154 L154,140 C154,134 162,130 174,130 Z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M166,153 L172,159 L183,146"/>
+</vector>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette (slightly softened containers for dark mode) -->
+    <color name="primary">#3B82F6</color>
+    <color name="primary_dark">#2563EB</color>
+    <color name="primary_light">#1E3A8A</color>
+    <color name="primary_container">#172554</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="secondary">#2DD4BF</color>
+    <color name="secondary_dark">#14B8A6</color>
+    <color name="secondary_light">#134E4A</color>
+    <color name="secondary_container">#0F2F2E</color>
+    <color name="on_secondary">#042F2E</color>
+
+    <!-- Surfaces & Text (Dark) -->
+    <color name="background">#0B1120</color>
+    <color name="surface">#131C2E</color>
+    <color name="surface_variant">#1E293B</color>
+    <color name="card_stroke">#273449</color>
+    <color name="divider">#1E293B</color>
+
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="text_muted">#64748B</color>
+
+    <!-- Semantic Colors -->
+    <color name="success">#22C55E</color>
+    <color name="success_bg">#143321</color>
+    <color name="error">#EF4444</color>
+    <color name="error_bg">#3B1618</color>
+    <color name="warning">#F59E0B</color>
+    <color name="warning_bg">#3A2A10</color>
+    <color name="info">#38BDF8</color>
+    <color name="info_bg">#112A3E</color>
+
+    <!-- Accent Palette -->
+    <color name="purple">#A78BFA</color>
+    <color name="purple_bg">#2A1F47</color>
+    <color name="rose">#FB7185</color>
+    <color name="rose_bg">#3D1823</color>
+    <color name="indigo">#818CF8</color>
+    <color name="indigo_bg">#1E234A</color>
+    <color name="slate_chip">#1E293B</color>
+
+    <!-- Navigation & Shimmer -->
+    <color name="bottom_nav_bg">#111827</color>
+    <color name="bottom_nav_inactive">#94A3B8</color>
+    <color name="shimmer_base">#1E293B</color>
+    <color name="shimmer_highlight">#2D3B52</color>
+    <color name="banner_demo_bg">#3A2A10</color>
+    <color name="banner_demo_text">#FCD34D</color>
+    <color name="hero_card_bg">#1D4ED8</color>
+    <color name="hero_card_accent">#2563EB</color>
+</resources>

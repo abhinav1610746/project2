@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="200dp"
+    android:viewportWidth="240" android:viewportHeight="200">
+    <!-- Soft backdrop blob -->
+    <path android:fillColor="#DBEAFE" android:pathData="M45,100 C45,45 95,20 135,28 C180,38 210,75 198,125 C186,170 120,185 78,168 C48,156 45,130 45,100 Z"/>
+    <!-- Hospital building -->
+    <path android:fillColor="#FFFFFF" android:pathData="M72,58 L168,58 L168,162 L72,162 Z"/>
+    <path android:fillColor="#2563EB" android:pathData="M68,50 L172,50 L172,62 L68,62 Z"/>
+    <!-- Cross badge -->
+    <path android:fillColor="#FFFFFF" android:pathData="M104,34 L136,34 L136,66 L104,66 Z"/>
+    <path android:fillColor="#14B8A6" android:pathData="M116,40 L124,40 L124,46 L130,46 L130,54 L124,54 L124,60 L116,60 L116,54 L110,54 L110,46 L116,46 Z"/>
+    <!-- Windows -->
+    <path android:fillColor="#BFDBFE" android:pathData="M86,78 L104,78 L104,96 L86,96 Z"/>
+    <path android:fillColor="#BFDBFE" android:pathData="M111,78 L129,78 L129,96 L111,96 Z"/>
+    <path android:fillColor="#BFDBFE" android:pathData="M136,78 L154,78 L154,96 L136,96 Z"/>
+    <path android:fillColor="#BFDBFE" android:pathData="M86,106 L104,106 L104,124 L86,124 Z"/>
+    <path android:fillColor="#BFDBFE" android:pathData="M111,106 L129,106 L129,124 L111,124 Z"/>
+    <path android:fillColor="#BFDBFE" android:pathData="M136,106 L154,106 L154,124 L136,124 Z"/>
+    <!-- Door -->
+    <path android:fillColor="#1D4ED8" android:pathData="M108,136 L132,136 L132,162 L108,162 Z"/>
+    <!-- Ground -->
+    <path android:fillColor="#93C5FD" android:pathData="M48,162 L192,162 L192,168 L48,168 Z"/>
+</vector>
